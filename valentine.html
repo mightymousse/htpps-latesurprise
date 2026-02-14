@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>htpps://late surprise</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="center">
+
+<img src="giphy.gif" width="260">
+
+<h1 id="question">Can I pretty please be your Valentine??🧐</h1>
+
+<div>
+  <button id="yesBtn">YESS</button>
+  <button id="noBtn">NOO</button>
+</div>
+
+<script>
+const messages = [
+  "Are you sure? 😢",
+  "Are you super sure sure?? 💔",
+  "Are we fully 100% sure??",
+  "mll pleaseee say yess",
+  "mll pleasess 💔" ,
+  "just say yesss"
+];
+
+let index = 0;
+let yesSize = 1;
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const question = document.getElementById("question");
+
+noBtn.onclick = () => {
+  if (index < messages.length) {
+    question.innerText = messages[index];
+    index++;
+  }
+
+  yesSize += 0.35;
+  yesBtn.style.transform = `scale(${yesSize})`;
+};
+
+yesBtn.onclick = () => {
+  window.location.href = "yay.html";
+};
+
+/* Floating hearts */
+
+function createHeart() {
+  for (let i = 0; i < 3; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (18 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+}
+
+setInterval(createHeart, 250);
+</script>
+
+</body>
+</html>

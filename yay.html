@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>I freaking love you</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="center">
+
+<img src="fireworks-exploding-heart.gif" width="300">
+
+<h1>Yayyy thank you so much I love you to the moon and back!
+   </h1> (sorry it's basically nothing)
+
+<script>
+
+/* Floating hearts */
+
+function createHeart() {
+  for (let i = 0; i < 3; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (18 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+}
+
+setInterval(createHeart, 250);
+
+</script>
+
+</body>
+</html>

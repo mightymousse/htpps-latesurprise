@@ -1,0 +1,48 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  height: 100vh;
+  overflow: hidden;
+
+/* Pink background with white mini hearts */
+
+background-color: #ff9bb3;
+
+background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 32s-10-6.5-10-13a6 6 0 0110-3 6 6 0 0110 3c0 6.5-10 13-10 13z' fill='white'/%3E%3C/svg%3E");
+
+background-size: 40px 40px;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Floating hearts */
+
+.heart {
+  position: fixed;
+  bottom: -50px;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+button {
+  padding: 14px 30px;
+  margin: 10px;
+  border-radius: 25px;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  background: white;
+}
